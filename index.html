@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Telegram Профиль</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Профиль пользователя -->
+        <div class="profile-header">
+            <div class="avatar" id="avatar">T</div>
+            <h1 class="user-name" id="name">Telegram User</h1>
+            <p class="user-username" id="username"></p>
+        </div>
+        
+        <!-- Основная информация -->
+        <div class="info-section">
+            <h3 class="info-title">Основная информация</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">ID пользователя</div>
+                    <div class="info-value" id="userId">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Язык</div>
+                    <div class="info-value" id="language">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Статус</div>
+                    <div class="info-value" id="isPremium">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Тип чата</div>
+                    <div class="info-value" id="chatType">-</div>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="info-item" style="margin-top: 15px;">
+                <div class="info-label">Дата авторизации</div>
+                <div class="info-value" id="authDate">-</div>
+            </div>
+            
+            <div class="info-item" style="margin-top: 10px;">
+                <div class="info-label">Query ID</div>
+                <div class="info-value" id="queryId">-</div>
+            </div>
+            
+            <div class="info-item" style="margin-top: 10px; display: none;" id="chatTitleItem">
+                <div class="info-label">Название чата</div>
+                <div class="info-value" id="chatTitle">-</div>
+            </div>
+        </div>
+        
+        <!-- Кнопки действий -->
+        <div class="buttons-grid">
+            <button class="btn btn-primary" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i> Обновить
+            </button>
+            <button class="btn btn-secondary" id="copyIdBtn">
+                <i class="far fa-copy"></i> Скопировать ID
+            </button>
+            <button class="btn btn-primary" id="shareBtn">
+                <i class="fas fa-share-alt"></i> Поделиться
+            </button>
+            <button class="btn btn-secondary" onclick="tg.close()">
+                <i class="fas fa-times"></i> Закрыть
+            </button>
+        </div>
+        
+        <!-- Статистика (демо) -->
+        <div class="stats-section">
+            <h3 class="stats-title">
+                <i class="fas fa-chart-line"></i> Статистика
+            </h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statMessages">24</div>
+                    <div class="stat-label">Сообщения</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statCommands">12</div>
+                    <div class="stat-label">Команды</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statVisits">7</div>
+                    <div class="stat-label">Визиты</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Отладочная информация (скрыта по умолчанию) -->
+        <div id="debugInfo" style="display: none; margin-top: 20px;"></div>
+        
+        <!-- Футер -->
+        <div class="footer">
+            <p>Данные загружены напрямую из Telegram</p>
+            <p>Бот работает на вашем устройстве</p>
+            <p style="margin-top: 10px; font-size: 10px; opacity: 0.7;">
+                Приложение обновлено: <span id="currentDate"></span>
+            </p>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        // Текущая дата в футере
+        document.getElementById('currentDate').textContent = 
+            new Date().toLocaleDateString('ru-RU');
+    </script>
+</body>
+</html>
